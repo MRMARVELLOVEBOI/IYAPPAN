@@ -49,7 +49,7 @@
       <div class="project-image-wrap">
         <img src="${html(project.image)}" alt="${html(project.alt)}" loading="lazy">
         <span class="project-number">${html(project.number)} <i>/</i> ${String(data.projects.length).padStart(2, "0")}</span>
-        ${project.link ? `<a class="project-image-arrow" href="${html(project.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${html(project.title)} in a new tab">↗</a>` : `<span class="project-image-arrow" aria-hidden="true">↗</span>`}
+        ${project.link ? `<a class="project-image-arrow" href="${html(project.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${html(project.title)} on ArtStation">↗</a>` : `<span class="project-image-arrow" aria-hidden="true">↗</span>`}
       </div>
       <div class="project-info">
         <p class="project-type">${html(project.type)}</p>
@@ -130,7 +130,6 @@
 
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reducedMotion) {
-    document.body.classList.add("motion-ready");
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -146,36 +145,8 @@
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
-  const depthCards = document.querySelectorAll(".project-card, .gallery-link");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (finePointer && !reducedMotion) {
-    depthCards.forEach((card) => {
-      let frame = 0;
-      let pointerX = 0;
-      let pointerY = 0;
-      card.addEventListener("pointermove", (event) => {
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (frame) return;
-        frame = window.requestAnimationFrame(() => {
-          const bounds = card.getBoundingClientRect();
-          const x = (pointerX - bounds.left) / bounds.width - 0.5;
-          const y = (pointerY - bounds.top) / bounds.height - 0.5;
-          card.style.setProperty("--tilt-x", `${(-y * 3).toFixed(2)}deg`);
-          card.style.setProperty("--tilt-y", `${(x * 3).toFixed(2)}deg`);
-          frame = 0;
-        });
-      }, { passive: true });
-      card.addEventListener("pointerleave", () => {
-        if (frame) window.cancelAnimationFrame(frame);
-        frame = 0;
-        card.style.setProperty("--tilt-x", "0deg");
-        card.style.setProperty("--tilt-y", "0deg");
-      });
-    });
-  }
-
   const cursor = document.querySelector("#custom-cursor");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (cursor && finePointer && !reducedMotion) {
     document.body.classList.add("cursor-active");
     window.addEventListener("pointermove", (event) => {
