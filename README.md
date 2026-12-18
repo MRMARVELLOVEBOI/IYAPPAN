@@ -2,6 +2,8 @@
 
 A responsive portfolio website built with HTML, CSS and vanilla JavaScript. It has no package install or build step.
 
+The visual system uses a dark editorial palette, warm red accents, large display typography and artwork-first project cards. Design guidance is documented in `design-system/iyappan-portfolio/MASTER.md`.
+
 ## Run it
 
 Double-click `start-portfolio.cmd` on Windows to open a local preview with the playable YouTube embed enabled. Opening `index.html` directly shows a link to the playlist instead of the embedded player. The site can also be uploaded to any static web host.

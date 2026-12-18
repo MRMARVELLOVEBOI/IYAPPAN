@@ -49,7 +49,7 @@
       <div class="project-image-wrap">
         <img src="${html(project.image)}" alt="${html(project.alt)}" loading="lazy">
         <span class="project-number">${html(project.number)} <i>/</i> ${String(data.projects.length).padStart(2, "0")}</span>
-        ${project.link ? `<a class="project-image-arrow" href="${html(project.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${html(project.title)} on ArtStation">↗</a>` : `<span class="project-image-arrow" aria-hidden="true">↗</span>`}
+        ${project.link ? `<a class="project-image-arrow" href="${html(project.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${html(project.title)} in a new tab">↗</a>` : `<span class="project-image-arrow" aria-hidden="true">↗</span>`}
       </div>
       <div class="project-info">
         <p class="project-type">${html(project.type)}</p>
