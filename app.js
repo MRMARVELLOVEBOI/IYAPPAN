@@ -138,6 +138,8 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
     revealItems.forEach((item) => observer.observe(item));
+    // Keep content visible if an observer callback is delayed or unsupported by the host browser.
+    window.setTimeout(() => revealItems.forEach((item) => item.classList.add("is-visible")), 1800);
   } else {
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
