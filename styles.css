@@ -1,5 +1,36 @@
 @charset "UTF-8";
 
+/* Editorial art direction inspired by the supplied studio reference. */
+:root { --night:#10100f; --night-2:#161615; --panel:#1b1b19; --line:rgba(235,231,218,.16); --red:#e7a08c; --red-dark:#a85e50; --page:min(1320px,calc(100% - 112px)); }
+body { background:var(--night); }
+.site-header { border-bottom-color:var(--line); }
+.hero { min-height:min(800px,calc(100svh - 88px)); }
+.hero h1 { font-size:clamp(64px,9vw,132px); letter-spacing:-.075em; }
+.hero h1 em,.section h2 em,.contact-section h2 em { color:#e7a08c; }
+.hero-art { width:min(100%,520px); }
+.hero-art-frame { border-radius:0; background:#252421; }
+.hero-art-frame img { filter:saturate(.58) contrast(1.05); }
+.hero-art::before { border-color:rgba(231,160,140,.5); }
+.intro-band { background:#151514; }
+.intro-star { color:#e7a08c; }
+.section { padding-top:clamp(90px,12vw,160px); padding-bottom:clamp(90px,12vw,160px); }
+.section h2 { font-size:clamp(54px,7vw,96px); letter-spacing:-.065em; }
+.project-grid { gap:28px 20px; }
+.project-card,.project-card-featured,.project-image-wrap { border-radius:0; }
+.project-card { border:0; border-bottom:1px solid var(--line); background:transparent; box-shadow:none; }
+.project-card:hover { border-color:rgba(231,160,140,.65); box-shadow:none; }
+.project-card-featured { border:0; border-bottom:1px solid var(--line); }
+.project-image-wrap { background:#272623; }
+.project-image-wrap::after { background:linear-gradient(180deg,transparent 65%,rgba(0,0,0,.3)); }
+.project-number { border-radius:0; background:rgba(15,15,14,.72); }
+.project-tags span { border-radius:0; }
+.button { border-radius:0; }
+.skill-card,.service-row,.about-note,.showreel-frame { border-radius:0; }
+.skill-card { background:transparent; }
+.nav-contact { border-color:rgba(231,160,140,.5); color:#e7a08c; }
+.nav-contact:hover,.button-primary { background:#e7a08c; color:#171513; }
+@media(max-width:700px) { :root { --page:calc(100% - 40px); } .hero h1 { font-size:clamp(54px,15vw,88px); } }
+
 :root {
   color-scheme: dark;
   --ink: #e9e9df;
