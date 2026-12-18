@@ -250,8 +250,7 @@ button { font: inherit; }
 .back-to-top span { margin-left: 8px; color: var(--red); font-size: 14px; }
 .copyright { color: #72786d; font-size: 8px; letter-spacing: .1em; }
 
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.65,.3,1); }
-.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+.js .reveal { opacity: 1; transform: none; }
 .skill-card:nth-child(2), .project-card:nth-child(2), .service-row:nth-child(2) { transition-delay: .07s; }
 .skill-card:nth-child(3), .project-card:nth-child(3), .service-row:nth-child(3) { transition-delay: .13s; }
 
