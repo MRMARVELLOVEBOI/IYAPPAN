@@ -130,6 +130,7 @@
 
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reducedMotion) {
+    document.body.classList.add("motion-ready");
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -145,8 +146,36 @@
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
-  const cursor = document.querySelector("#custom-cursor");
+  const depthCards = document.querySelectorAll(".project-card, .gallery-link");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reducedMotion) {
+    depthCards.forEach((card) => {
+      let frame = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+      card.addEventListener("pointermove", (event) => {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (frame) return;
+        frame = window.requestAnimationFrame(() => {
+          const bounds = card.getBoundingClientRect();
+          const x = (pointerX - bounds.left) / bounds.width - 0.5;
+          const y = (pointerY - bounds.top) / bounds.height - 0.5;
+          card.style.setProperty("--tilt-x", `${(-y * 3).toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${(x * 3).toFixed(2)}deg`);
+          frame = 0;
+        });
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
+    });
+  }
+
+  const cursor = document.querySelector("#custom-cursor");
   if (cursor && finePointer && !reducedMotion) {
     document.body.classList.add("cursor-active");
     window.addEventListener("pointermove", (event) => {
