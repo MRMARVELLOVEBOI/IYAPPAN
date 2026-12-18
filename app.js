@@ -108,7 +108,8 @@
     <div class="contact-links">${contact.links.map((link) => `<a href="${html(link.url)}" target="_blank" rel="noreferrer">${html(link.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>
   `;
 
-  document.querySelector("#year").textContent = new Date().getFullYear();
+  const year = document.querySelector("#year");
+  if (year) year.textContent = new Date().getFullYear();
 
   const menuToggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".primary-nav");
