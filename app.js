@@ -48,8 +48,8 @@
     <article class="project-card${project.featured ? " project-card-featured" : ""} reveal">
       <div class="project-image-wrap">
         <img src="${html(project.image)}" alt="${html(project.alt)}" loading="lazy">
-        <span class="project-number">${html(project.number)} <i>/</i> 05</span>
-        <span class="project-image-arrow" aria-hidden="true">↗</span>
+        <span class="project-number">${html(project.number)} <i>/</i> ${String(data.projects.length).padStart(2, "0")}</span>
+        ${project.link ? `<a class="project-image-arrow" href="${html(project.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${html(project.title)} on ArtStation">↗</a>` : `<span class="project-image-arrow" aria-hidden="true">↗</span>`}
       </div>
       <div class="project-info">
         <p class="project-type">${html(project.type)}</p>
@@ -58,6 +58,12 @@
         <div class="project-tags">${project.tags.map((tag) => `<span>${html(tag)}</span>`).join("")}</div>
       </div>
     </article>
+  `).join("");
+
+  document.querySelector("#art-gallery").innerHTML = data.gallery.map((artwork, index) => `
+    <a class="gallery-link reveal${artwork.image ? " has-gallery-image" : ""}" href="${html(artwork.url)}" target="_blank" rel="noopener noreferrer" aria-label="View ArtStation gallery artwork ${index + 1}">
+      ${artwork.image ? `<img src="${html(artwork.image)}" alt="${html(artwork.alt || "")}" loading="lazy">` : ""}<span class="gallery-index">0${index + 1}</span><span class="gallery-title">${html(artwork.name || artwork.title || `Artwork ${String(index + 1).padStart(2, "0")}`)}</span><span class="gallery-open">↗</span>
+    </a>
   `).join("");
 
   document.querySelector("#credits-strip").innerHTML = `

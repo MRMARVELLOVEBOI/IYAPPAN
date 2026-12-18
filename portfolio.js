@@ -40,6 +40,7 @@ window.PORTFOLIO = {
       description: "A weathered road cuts through a dense, far-reaching landscape. Built around terrain sculpting, foliage instancing, surface wear and atmospheric depth.",
       image: "assets/outback-highway.jpg",
       alt: "A wooded, weathered highway environment with a road stretching toward the hills",
+      link: "https://www.artstation.com/artwork/xDa1BY",
       tags: ["Unreal Engine", "Environment art", "Level design"],
       featured: true
     },
@@ -50,6 +51,7 @@ window.PORTFOLIO = {
       description: "Mountain terrain, conifer forest dispersal and aviation-scale calibration for an original IYAL STUDIOS project. Visual and narrative direction by Iyappan.",
       image: "assets/samanilai-terrain.jpg",
       alt: "Mountain terrain and conifer foliage shown in a grayscale environment study",
+      link: "https://iyalstudios.com/showreel/index.html",
       tags: ["Terrain", "World building", "IYAL STUDIOS"]
     },
     {
@@ -59,6 +61,7 @@ window.PORTFOLIO = {
       description: "A studio creature study spanning topology and anatomy, directional groom clumping, calibrated lookdev and a final enclosure plate integration.",
       image: "assets/creature-grooming.jpg",
       alt: "A digitally created lion in a sunlit enclosure, shown at the lookdev stage",
+      link: "https://iyalstudios.com/showreel/index.html",
       tags: ["Creature art", "Grooming", "Lookdev"]
     },
     {
@@ -68,6 +71,7 @@ window.PORTFOLIO = {
       description: "A high-poly character aligned to a live-action plate, with a Rigify setup and keyframed rope dynamics designed to hold up in the shot.",
       image: "assets/character-matchmove.jpg",
       alt: "A cinematic Blender character and rope matchmove shown in a 3D viewport",
+      link: "https://iyalstudios.com/showreel/index.html",
       tags: ["Blender", "Rigging", "Camera tracking"]
     },
     {
@@ -77,8 +81,47 @@ window.PORTFOLIO = {
       description: "An 8K camera asset with worn brass, textured leather and optical glass, rebuilt in Nuke from separate AOV passes for a controlled final grade.",
       image: "assets/vintage-camera-composite.jpg",
       alt: "A detailed black vintage camera model with brass wear and a large optical lens",
+      link: "https://www.artstation.com/artwork/5vABkA",
       tags: ["Blender", "Substance 3D", "Nuke"]
+    },
+    {
+      number: "06",
+      title: "YouTube Channel UI Motion Graphic — Kinetic Typography Intro/Outro",
+      type: "Motion graphics · Kinetic typography",
+      description: "A kinetic typography intro and outro created for a YouTube channel, combining bold graphic design with energetic motion.",
+      image: "assets/youtube-channel-motion.png",
+      alt: "Love Boi YouTube channel page used as the motion graphics project thumbnail",
+      link: "https://www.artstation.com/artwork/lE9VEG",
+      tags: ["Motion graphics", "Kinetic typography", "After Effects"]
+    },
+    {
+      number: "07",
+      title: "Node Engine",
+      type: "Desktop VFX node compositor · Python & Qt6",
+      description: "A cross-platform node-based compositor for visual effects, with a 32-bit float pipeline, 2D/3D viewer, color management, roto tools and an extensive node library.",
+      image: "assets/node-engine-screenshot.png",
+      alt: "Node Engine desktop VFX compositor interface with node graph and viewer",
+      link: "https://github.com/MRMARVELLOVEBOI/Node_Engine",
+      tags: ["Python", "Qt6", "VFX tools", "OpenEXR"]
+    },
+    {
+      number: "08",
+      title: "Cyber Convert",
+      type: "Cyberpunk desktop file converter",
+      description: "A compact Windows popup app with a rotating radial dial for converting images, vectors, documents, video, audio, archives and code formats.",
+      image: "assets/cyberconvert-screenshot.png",
+      alt: "Cyber Convert cyberpunk radial file conversion app interface",
+      link: "https://github.com/MRMARVELLOVEBOI/CyberConvert",
+      tags: ["Python", "Desktop app", "File conversion"]
     }
+  ],
+
+  gallery: [
+    { name: "Geto Suguru", url: "https://www.artstation.com/artwork/XJwNLy", image: "assets/artwork-01.png", alt: "Geto Suguru vector art from Jujutsu Kaisen" },
+    { name: "Ryomen Sukuna", url: "https://www.artstation.com/artwork/Jrqg6d", image: "assets/artwork-02.png", alt: "Ryomen Sukuna vector art from Jujutsu Kaisen" },
+    { name: "Megumi Fushiguro", url: "https://www.artstation.com/artwork/EzWZy8", image: "assets/artwork-03.png", alt: "Megumi Fushiguro vector art from Jujutsu Kaisen" },
+    { name: "Ryomen Sukuna", url: "https://www.artstation.com/artwork/eRomNP", image: "assets/artwork-04.png", alt: "Ryomen Sukuna vector art from Jujutsu Kaisen" },
+    { name: "Gojo Satoru", url: "https://www.artstation.com/artwork/lGdOvV", image: "assets/artwork-05.png", alt: "Gojo Satoru vector art from Jujutsu Kaisen" }
   ],
 
   credits: [

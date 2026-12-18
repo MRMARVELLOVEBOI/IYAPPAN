@@ -119,6 +119,22 @@ button { font: inherit; }
 .work-section { border-top: 1px solid var(--line); }
 .work-heading { margin-bottom: 46px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.gallery-heading { margin: 76px 0 20px; }
+.gallery-heading h3 { margin: 8px 0 0; font-size: clamp(28px, 4vw, 44px); font-weight: 500; letter-spacing: -.04em; }
+.gallery-heading h3 em { color: var(--red); font-family: var(--serif); font-weight: 400; }
+.art-gallery { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+.gallery-link { min-height: 150px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; color: inherit; text-decoration: none; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012)); transition: border-color .25s, transform .25s, background .25s; }
+.gallery-link.has-gallery-image { position: relative; min-height: 230px; overflow: hidden; }
+.gallery-link.has-gallery-image::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(10,10,12,.92)); pointer-events: none; }
+.gallery-link > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+.gallery-link.has-gallery-image:hover > img { transform: scale(1.04); }
+.gallery-link > span { position: relative; z-index: 1; }
+.gallery-link:hover { border-color: var(--red); transform: translateY(-4px); background: linear-gradient(145deg, rgba(232,64,52,.14), rgba(255,255,255,.02)); }
+.gallery-index { color: var(--red); font-size: 10px; letter-spacing: .12em; }
+.gallery-title { font-size: 16px; line-height: 1.35; }
+.gallery-link .gallery-title { align-self: stretch; margin-top: auto; padding: 16px 0 0; font-weight: 600; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+.gallery-title em { color: var(--red); font-family: var(--serif); }
+.gallery-open { position: absolute !important; right: 12px; bottom: 12px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.58); border-radius: 50%; background: rgba(15,15,17,.28); backdrop-filter: blur(12px); color: #fff; font-size: 14px; }
 .project-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: #151519; transition: border-color .25s ease, transform .25s ease; }
 .project-card:hover { transform: translateY(-3px); border-color: rgba(240,68,68,.42); }
 .project-card-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr .8fr; }
@@ -309,6 +325,7 @@ button { font: inherit; }
   .tool-chip { padding: 6px; font-size: 7px; }
   .work-heading { margin-bottom: 30px; }
   .project-grid { grid-template-columns: 1fr; gap: 13px; }
+  .art-gallery { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .project-card-featured { grid-column: auto; display: flex; flex-direction: column; }
   .project-card-featured .project-image-wrap { min-height: 250px; }
   .project-card-featured .project-info { padding: 22px 20px; }
