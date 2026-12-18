@@ -7,9 +7,13 @@
   <meta name="description" content="Iyappan A — VFX artist, 3D creature and environment specialist, and level designer. Selected real-time worlds and cinematic work.">
   <title>Iyappan A — Game Art &amp; VFX</title>
   <link rel="preload" as="image" href="assets/iyappan-portrait.jpg">
-  <link rel="stylesheet" href="styles.css?v=motion-reference-1">
+  <link rel="stylesheet" href="styles.css?v=deadpool-3d-1">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
   <script src="portfolio.js" defer></script>
   <script src="app.js" defer></script>
+  <script type="module" src="hero-scene.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,12 +74,14 @@
         <div class="hero-footnote"><span class="status-dot"></span> Founder &amp; Lead Artist <span class="hero-footnote-separator">·</span> IYAL STUDIOS</div>
       </div>
 
-      <div class="hero-art" aria-label="Portrait of Iyappan A">
+      <div class="hero-art" aria-label="Interactive Deadpool-inspired 3D character mask, representing Iyappan's character and VFX work">
         <div class="hero-art-frame">
-          <img src="assets/iyappan-portrait.jpg" alt="Iyappan A, VFX artist and level designer" fetchpriority="high">
+          <img class="hero-art-fallback" src="assets/iyappan-portrait.jpg" alt="Iyappan A, VFX artist and level designer" fetchpriority="high">
+          <canvas class="hero-3d-canvas" id="hero-3d-canvas" tabindex="0" aria-label="Interactive 3D character mask. Focus and use the arrow keys to rotate."></canvas>
           <div class="hero-art-shade"></div>
-          <div class="hero-art-label"><span>PROFILE / 01</span><span>VFX · GAME ART · WORLDS</span></div>
-          <div class="hero-art-stamp" aria-hidden="true">STAR</div>
+          <div class="hero-art-label"><span>3D CHARACTER STUDY / 01</span><span>CHARACTER · LOOKDEV · VFX</span></div>
+          <div class="hero-art-stamp" aria-hidden="true">TURN TO EXPLORE</div>
+          <button class="hero-3d-reset" type="button" aria-label="Reset 3D mask rotation">↺</button>
         </div>
         <span class="hero-art-caption">KATPADI · VELLORE, TAMIL NADU</span>
       </div>
