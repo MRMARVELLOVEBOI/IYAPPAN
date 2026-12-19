@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0708" />
+    <title>Iyappan A — Game Art &amp; VFX | IYAL STUDIOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,800;1,900&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Cinematic Intro Preloader -->
+    <div class="intro-overlay" id="introOverlay" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <div class="intro-grid" aria-hidden="true"></div>
+      <div class="intro-scanline" aria-hidden="true"></div>
+
+      <div class="intro-inner">
+        <div class="intro-kicker">
+          <span class="intro-dot"></span>
+          <span id="introStatus">INITIALIZING PORTFOLIO</span>
+        </div>
+
+        <div class="intro-wordmark-mask" aria-hidden="true">
+          <div class="intro-wordmark" id="introWordmark">
+            <span>I</span><span>Y</span><span>A</span><span>P</span><span>P</span><span>A</span><span>N</span>
+            <span class="intro-space"></span>
+            <span class="intro-accent">A</span>
+          </div>
+        </div>
+
+        <div class="intro-sub">VFX ARTIST &nbsp;/&nbsp; LEVEL DESIGNER &nbsp;·&nbsp; IYAL STUDIOS</div>
+
+        <div class="intro-progress-wrap" aria-hidden="true">
+          <div class="intro-pellets">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="intro-bar-track">
+            <div class="intro-bar-fill" id="introBarFill"></div>
+          </div>
+          <div class="intro-pacman" id="introPacman">
+            <svg viewBox="0 0 48 48" width="28" height="28">
+              <path class="pacman-jaw pacman-jaw-top" d="M 24 24 L 46 24 A 22 22 0 0 0 2 24 Z" />
+              <path class="pacman-jaw pacman-jaw-bottom" d="M 24 24 L 46 24 A 22 22 0 0 1 2 24 Z" />
+              <circle class="pacman-eye" cx="27" cy="13" r="3" />
+            </svg>
+          </div>
+          <span class="intro-pct" id="introPct">00%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Red & Black Pac-Man Cursor -->
+    <div class="pacman-cursor" id="pacmanCursor" aria-hidden="true">
+      <div class="pacman-inner" id="pacmanInner">
+        <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+          <path class="pacman-jaw pacman-jaw-top" d="M 24 24 L 46 24 A 22 22 0 0 0 2 24 Z" />
+          <path class="pacman-jaw pacman-jaw-bottom" d="M 24 24 L 46 24 A 22 22 0 0 1 2 24 Z" />
+          <circle class="pacman-eye" cx="27" cy="13" r="3" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Glass Pill Navbar -->
+    <header class="site-header">
+      <a href="#top" class="brand" aria-label="Iyappan A Home">
+        <span class="brand-avatar">
+          <img src="assets/neon-star-graffiti-logo.png" alt="Iyappan A avatar" />
+        </span>
+        <span>
+          <span class="brand-name">IYAPPAN A</span>
+          <span class="brand-role">GAME ART · VFX</span>
+        </span>
+      </a>
+
+      <div class="nav-mid-actions">
+        <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false">
+          <span id="soundIcon" aria-hidden="true">🔇</span>
+          <span id="soundLabel">Sound off</span>
+        </button>
+        <button type="button" class="sound-btn" id="replayIntroBtn" title="Replay intro & text animations">
+          <span aria-hidden="true">↻</span>
+          <span>Intro</span>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#work">Selected work</a>
+          <a href="#journey">Journey</a>
+          <a href="#showreel">YouTube Video ↘</a>
+        </nav>
+        <a href="#contact" class="btn-cta">Let's talk ↗</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow">VFX ARTIST / LEVEL DESIGNER</div>
+              <h1 class="hero-title" id="heroTitle" aria-label="Worlds that stay with you.">
+                <span class="kt-mask"><span id="heroTop" class="kt-line hero-anim" aria-hidden="true">Worlds that</span></span>
+                <span class="kt-mask"><span class="accent kt-line hero-anim-words" id="heroBottom" aria-hidden="true">stay with you.</span></span>
+              </h1>
+              <p class="hero-bio" id="heroBio">
+                I'm <strong>Iyappan</strong> — I shape real-time environments, creatures and cinematic moments into worlds with a point of view.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#work" class="btn-cta">Explore selected work ↘</a>
+                <a href="#showreel" class="btn-outline">Watch VFX showreel ↗</a>
+              </div>
+
+              <div class="hero-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Founder &amp; Lead Artist · <strong>IYAL STUDIOS</strong></span>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <svg class="bracket-svg" viewBox="0 0 400 320" fill="none" aria-hidden="true">
+                <path
+                  d="M 2 316 L 2 44 Q 2 2 44 2 L 396 2"
+                  stroke="#ff3b2f"
+                  stroke-opacity="0.72"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <div class="portrait-card" id="portraitCard">
+                <img id="heroImg" src="assets/iyappan-portrait.jpg" alt="Portrait of Iyappan A" />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+                <div class="portrait-meta">
+                  <span id="heroMetaIdx">PROFILE / 01</span>
+                  <span id="heroMetaTag">VFX · GAME ART · WORLDS</span>
+                </div>
+              </div>
+
+              <div class="location-caption">KATPADI, VELLORE · TAMIL NADU, INDIA</div>
+            </div>
+          </div>
+
+          <div class="focus-band" aria-label="Creative principles">
+            <span>BUILT FOR REAL-TIME</span>
+            <span class="star" aria-hidden="true">✳</span>
+            <span>FINISHED LIKE CINEMA</span>
+            <span class="star" aria-hidden="true">✳</span>
+            <span>MADE TO BE EXPLORED</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / PROFILE -->
+      <section class="section section-divider" id="about">
+        <div class="container">
+          <div class="chapter-chip reveal"><span>01</span> / PROFILE</div>
+          <div class="profile-grid">
+            <div class="reveal">
+              <div class="eyebrow">THE PERSON BEHIND THE WORLDS</div>
+              <h2 class="section-title" id="about-title" data-kinetic>Art, atmosphere and <em>intent.</em></h2>
+            </div>
+
+            <div class="profile-copy reveal">
+              <p>
+                I'm a VFX artist and level designer working across 3D game art, real-time environments and cinematic storytelling. I enjoy the full journey: shaping a space, finding its light, and making every detail feel like it belongs.
+              </p>
+              <p>
+                My work moves between Unreal Engine world building and studio VFX pipelines — from creature lookdev and character matchmove to hard-surface assets and multi-pass compositing. I'm the <strong>Founder &amp; Lead Artist at IYAL STUDIOS</strong>, where I help bring original ideas and production work to life.
+              </p>
+
+              <blockquote class="quote-card">
+                <span class="quote-star" aria-hidden="true">✳</span>
+                <p>One eye on the story.<br /><strong>One foot in the engine.</strong></p>
+                <div class="quote-author">IYAPPAN A</div>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / THE CRAFT -->
+      <section class="section section-divider" id="expertise">
+        <div class="container">
+          <div class="chapter-chip reveal"><span>02</span> / THE CRAFT</div>
+          <div class="section-head-split reveal">
+            <div>
+              <div class="eyebrow">TOOLS ARE ONLY THE START</div>
+              <h2 class="section-title" data-kinetic>Built across <em>the pipeline.</em></h2>
+            </div>
+            <p class="section-sub">
+              From terrain and topology to lighting, lookdev and the final composite, I move between the technical and the cinematic.
+            </p>
+          </div>
+
+          <div class="craft-grid">
+            <article class="craft-card reveal">
+              <div>
+                <div class="card-index">01</div>
+                <h3>Real-time worlds</h3>
+                <p>Playable environments, level architecture, terrain sculpting and cinematic real-time lighting.</p>
+              </div>
+              <div class="pill-list">
+                <span class="tag-pill">UE5</span>
+                <span class="tag-pill">Blueprints</span>
+                <span class="tag-pill">Level design</span>
+                <span class="tag-pill">Terrain &amp; foliage</span>
+                <span class="tag-pill">Unity</span>
+              </div>
+            </article>
+
+            <article class="craft-card reveal">
+              <div>
+                <div class="card-index">02</div>
+                <h3>3D &amp; creature art</h3>
+                <p>Hero assets, character topology, procedural texturing, fur grooming and realistic material lookdev.</p>
+              </div>
+              <div class="pill-list">
+                <span class="tag-pill">Blender</span>
+                <span class="tag-pill">Maya</span>
+                <span class="tag-pill">ZBrush</span>
+                <span class="tag-pill">Substance 3D</span>
+                <span class="tag-pill">Groom &amp; lookdev</span>
+              </div>
+            </article>
+
+            <article class="craft-card reveal">
+              <div>
+                <div class="card-index">03</div>
+                <h3>VFX &amp; finishing</h3>
+                <p>Studio FX simulations, camera tracking, motion design and film-grade multi-pass compositing.</p>
+              </div>
+              <div class="pill-list">
+                <span class="tag-pill">Houdini</span>
+                <span class="tag-pill">Nuke</span>
+                <span class="tag-pill">After Effects</span>
+                <span class="tag-pill">Matchmove</span>
+                <span class="tag-pill">Compositing</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="tool-ribbon reveal">
+            <span>UNREAL ENGINE 5</span><span class="dot">·</span>
+            <span>BLENDER</span><span class="dot">·</span>
+            <span>NUKE</span><span class="dot">·</span>
+            <span>MAYA</span><span class="dot">·</span>
+            <span>SUBSTANCE 3D</span><span class="dot">·</span>
+            <span>HOUDINI</span><span class="dot">·</span>
+            <span>ZBRUSH</span><span class="dot">·</span>
+            <span>AFTER EFFECTS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / SELECTED WORK -->
+      <section class="section section-divider" id="work">
+        <div class="container">
+          <div class="chapter-chip reveal"><span>03</span> / SELECTED WORK</div>
+          <div class="section-head-split reveal">
+            <div>
+              <div class="eyebrow">A FEW WORLDS, SHOTS &amp; STUDIES</div>
+              <h2 class="section-title" data-kinetic>Made to <em>be felt.</em></h2>
+            </div>
+          </div>
+
+          <div class="work-grid">
+            <!-- 01 Featured Full-Width -->
+            <a
+              href="https://www.artstation.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card is-featured reveal"
+              aria-label="Open Outback Highway on ArtStation"
+            >
+              <div class="work-thumb">
+                <img src="assets/outback-highway.jpg" alt="Outback Highway Unreal Engine environment" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>REAL-TIME ENVIRONMENT</span><span>01 / 08</span></div>
+                  <h3>Outback Highway</h3>
+                  <p>Atmospheric road environment built in Unreal Engine with dense foliage, guardrails and cinematic sunlight.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list">
+                    <span class="tag-pill">Unreal Engine</span>
+                    <span class="tag-pill">Lighting</span>
+                  </div>
+                  <span class="arrow-link">ArtStation ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 02 -->
+            <a
+              href="https://iyalstudios.com/showreel/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card reveal"
+              aria-label="Open Samanilai — The Balance on IYAL STUDIOS"
+            >
+              <div class="work-thumb">
+                <img src="assets/samanilai-terrain.jpg" alt="Samanilai terrain breakdown" loading="lazy" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>ORIGINAL CINEMATIC IP</span><span>02 / 08</span></div>
+                  <h3>Samanilai — The Balance</h3>
+                  <p>In-development original cinematic IP featuring expansive terrain sculpting and spatial storytelling.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list"><span class="tag-pill">World Building</span><span class="tag-pill">UE5</span></div>
+                  <span class="arrow-link">IYAL Studios ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 03 -->
+            <a
+              href="https://iyalstudios.com/showreel/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card reveal"
+              aria-label="Open African Lion — Creature Lookdev on IYAL STUDIOS"
+            >
+              <div class="work-thumb">
+                <img src="assets/creature-grooming.jpg" alt="African Lion creature grooming lookdev" loading="lazy" style="object-position: center 22%;" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>CREATURE PIPELINE</span><span>03 / 08</span></div>
+                  <h3>African Lion — Creature Lookdev</h3>
+                  <p>Groom, silhouette breakup and natural rim lighting crafted for film-grade creature presence.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list"><span class="tag-pill">Grooming</span><span class="tag-pill">Lookdev</span></div>
+                  <span class="arrow-link">IYAL Studios ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 04 -->
+            <a
+              href="https://iyalstudios.com/showreel/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card reveal"
+              aria-label="Open Cinematic Matchmove on IYAL STUDIOS"
+            >
+              <div class="work-thumb">
+                <img src="assets/character-matchmove.jpg" alt="Cinematic Matchmove tracking shot" loading="lazy" style="object-position: 16% center; transform: scale(1.14);" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>CHARACTER RIGGING</span><span>04 / 08</span></div>
+                  <h3>Cinematic Matchmove</h3>
+                  <p>Precision camera solving and character tracking bridging live-action action plates into Blender.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list"><span class="tag-pill">Blender</span><span class="tag-pill">Matchmove</span></div>
+                  <span class="arrow-link">IYAL Studios ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 05 -->
+            <a
+              href="https://www.artstation.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card reveal"
+              aria-label="Open Vintage Camera — Asset and Comp on ArtStation"
+            >
+              <div class="work-thumb">
+                <img src="assets/vintage-camera-composite.jpg" alt="Vintage Leica camera composite" loading="lazy" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>HARD-SURFACE ASSET</span><span>05 / 08</span></div>
+                  <h3>Vintage Camera — Asset &amp; Comp</h3>
+                  <p>Surface wear, brass edge breakup and multi-pass compositing study rendered with moody studio light.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list"><span class="tag-pill">Substance 3D</span><span class="tag-pill">Nuke</span></div>
+                  <span class="arrow-link">ArtStation ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 06 -->
+            <a
+              href="https://www.artstation.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card reveal"
+              aria-label="Open YouTube Channel UI Motion Graphic on ArtStation"
+            >
+              <div class="work-thumb">
+                <img src="assets/youtube-channel-motion.png" alt="YouTube Channel UI Motion Graphic" loading="lazy" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>MOTION GRAPHICS</span><span>06 / 08</span></div>
+                  <h3>YouTube UI Motion Graphic</h3>
+                  <p>Kinetic typography intro/outro package built for creator branding and snappy channel reveals.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list"><span class="tag-pill">After Effects</span><span class="tag-pill">Kinetic Type</span></div>
+                  <span class="arrow-link">ArtStation ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 07 -->
+            <a
+              href="https://github.com/MRMARVELLOVEBOI"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card reveal"
+              aria-label="Open Cyber Convert on GitHub"
+            >
+              <div class="work-thumb contain">
+                <img src="assets/cyberconvert-screenshot.png" alt="Cyber Convert desktop file converter UI" loading="lazy" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>CYBERPUNK DESKTOP TOOL</span><span>07 / 08</span></div>
+                  <h3>Cyber Convert</h3>
+                  <p>Stylized cyberpunk desktop file converter with radial format dial, bulk drag-and-drop transcoding and custom theme presets.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list"><span class="tag-pill">Desktop UI</span><span class="tag-pill">Automation</span></div>
+                  <span class="arrow-link">GitHub ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 08 Balanced Full-Width Feature: Node Engine -->
+            <a
+              href="https://github.com/MRMARVELLOVEBOI"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-card is-featured reveal"
+              aria-label="Open Node Engine on GitHub"
+            >
+              <div class="work-thumb">
+                <img src="assets/node-engine-screenshot.png" alt="Node Engine VFX compositor UI" loading="lazy" style="object-position: left center;" />
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-meta-row"><span>DESKTOP VFX COMPOSITOR</span><span>08 / 08</span></div>
+                  <h3>Node Engine</h3>
+                  <p>Custom desktop node-based VFX compositor engineered with Python and Qt6 featuring real-time viewer graph tools, color grading and timeline playback.</p>
+                </div>
+                <div class="work-foot">
+                  <div class="pill-list"><span class="tag-pill">Python</span><span class="tag-pill">Qt6</span><span class="tag-pill">VFX Pipeline</span></div>
+                  <span class="arrow-link">GitHub ↗</span>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Art Gallery (Fixed Character Labels!) -->
+          <div class="subsection reveal">
+            <div class="subsection-head">
+              <div>
+                <div class="eyebrow">ARTSTATION · MORE WORK</div>
+                <h3>Art gallery.</h3>
+              </div>
+              <span class="timeline-date">Click any piece to inspect full size</span>
+            </div>
+
+            <div class="gallery-grid">
+              <button type="button" class="art-card" data-img="assets/artwork-01.png" data-title="01 — Geto Suguru (Vector Illustration)">
+                <div class="art-thumb"><img src="assets/artwork-01.png" alt="Geto Suguru vector artwork" loading="lazy" /></div>
+                <div class="art-caption"><span class="idx">01</span><span class="name">Geto Suguru</span></div>
+              </button>
+              <button type="button" class="art-card" data-img="assets/artwork-02.png" data-title="02 — Yuji Itadori (Vector Illustration)">
+                <div class="art-thumb"><img src="assets/artwork-02.png" alt="Yuji Itadori vector artwork" loading="lazy" /></div>
+                <div class="art-caption"><span class="idx">02</span><span class="name">Yuji Itadori</span></div>
+              </button>
+              <button type="button" class="art-card" data-img="assets/artwork-03.png" data-title="03 — Toji Fushiguro (Vector Illustration)">
+                <div class="art-thumb"><img src="assets/artwork-03.png" alt="Toji Fushiguro vector artwork" loading="lazy" /></div>
+                <div class="art-caption"><span class="idx">03</span><span class="name">Toji Fushiguro</span></div>
+              </button>
+              <button type="button" class="art-card" data-img="assets/artwork-04.png" data-title="04 — Ryomen Sukuna (Vector Illustration)">
+                <div class="art-thumb"><img src="assets/artwork-04.png" alt="Ryomen Sukuna vector artwork" loading="lazy" /></div>
+                <div class="art-caption"><span class="idx">04</span><span class="name">Ryomen Sukuna</span></div>
+              </button>
+              <button type="button" class="art-card" data-img="assets/artwork-05.png" data-title="05 — Gojo Satoru (Vector Illustration)">
+                <div class="art-thumb"><img src="assets/artwork-05.png" alt="Gojo Satoru vector artwork" loading="lazy" /></div>
+                <div class="art-caption"><span class="idx">05</span><span class="name">Gojo Satoru</span></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- YouTube Showreel -->
+          <div class="subsection reveal" id="showreel">
+            <div class="subsection-head">
+              <div>
+                <div class="eyebrow">YOUTUBE · VFX SHOWREEL</div>
+                <h3>The work, <em style="font-family:'Montserrat',sans-serif;font-style:italic;color:var(--accent-red);">in motion.</em></h3>
+              </div>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn-outline">Open playlist on YouTube ↗</a>
+            </div>
+            <div class="showreel-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed?listType=user_uploads&list=IYALSTUDIOS"
+                title="Iyappan A VFX Showreel"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Production Credits -->
+          <div class="subsection reveal">
+            <div class="eyebrow">SELECTED PRODUCTION CREDITS</div>
+            <h3 style="font-family:'Outfit',sans-serif;font-size:28px;margin-bottom:22px;">Work that made it to the screen.</h3>
+            <div class="credits-grid">
+              <article class="credit-card">
+                <div class="card-index">01</div>
+                <h4>Ottikichi</h4>
+                <p>Feature / production VFX contribution.</p>
+              </article>
+              <article class="credit-card">
+                <div class="card-index">02</div>
+                <h4>Studio feature productions</h4>
+                <p>Symbiosys Technologies &amp; Dheera Studio.</p>
+              </article>
+              <article class="credit-card">
+                <div class="card-index">03</div>
+                <h4>Samanilai — The Balance</h4>
+                <p>Original cinematic IP — IYAL STUDIOS.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / EXPERIENCE & EDUCATION -->
+      <section class="section section-divider" id="journey">
+        <div class="container">
+          <div class="chapter-chip reveal"><span>04</span> / EXPERIENCE &amp; EDUCATION</div>
+          <div class="reveal" style="margin-bottom:44px;">
+            <div class="eyebrow">A PRACTICE IN PROGRESS</div>
+            <h2 class="section-title" data-kinetic>Learning by <em>making.</em></h2>
+          </div>
+
+          <div class="journey-grid">
+            <div class="timeline reveal">
+              <article class="timeline-item">
+                <div>
+                  <div class="card-index" style="margin-bottom:4px;">01</div>
+                  <h3>VFX Faculty</h3>
+                  <div class="org">MAAC · Salem</div>
+                </div>
+                <span class="timeline-date">MENTORSHIP</span>
+              </article>
+
+              <article class="timeline-item">
+                <div>
+                  <div class="card-index" style="margin-bottom:4px;">02</div>
+                  <h3>Founder &amp; Lead Artist</h3>
+                  <div class="org">IYAL STUDIOS</div>
+                </div>
+                <span class="timeline-date">DEC 2025 — PRESENT</span>
+              </article>
+
+              <article class="timeline-item">
+                <div>
+                  <div class="card-index" style="margin-bottom:4px;">03</div>
+                  <h3>Unreal Faculty · Internship</h3>
+                  <div class="org">Arena Animation · Velachery</div>
+                </div>
+                <span class="timeline-date">REAL-TIME</span>
+              </article>
+            </div>
+
+            <aside class="edu-card reveal">
+              <div class="eyebrow" style="margin-bottom:8px;">EDUCATION</div>
+              <div class="edu-date">January 2023 — May 2026</div>
+              <h3>Arena Certified Expert in 3D Digital Game Art</h3>
+              <p style="color:var(--ink-body);font-size:17px;">Arena Animation · Vellore</p>
+              <span class="edu-badge">DISTINCTION</span>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 / HOW I CAN HELP -->
+      <section class="section section-divider" id="services">
+        <div class="container">
+          <div class="chapter-chip reveal"><span>05</span> / HOW I CAN HELP</div>
+          <div class="reveal" style="margin-bottom:38px;">
+            <div class="eyebrow">FROM BLOCKOUT TO FINAL PIXEL</div>
+            <h2 class="section-title" data-kinetic>Good work, <em>good together.</em></h2>
+          </div>
+
+          <div class="services-list reveal">
+            <a href="#contact" class="service-row">
+              <span class="service-left"><span class="service-num">01</span><span class="service-name">Environment &amp; level art</span></span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" class="service-row">
+              <span class="service-left"><span class="service-num">02</span><span class="service-name">Creature &amp; asset lookdev</span></span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" class="service-row">
+              <span class="service-left"><span class="service-num">03</span><span class="service-name">Cinematic VFX &amp; compositing</span></span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" class="service-row">
+              <span class="service-left"><span class="service-num">04</span><span class="service-name">Matchmove &amp; rigging</span></span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT & FOOTER -->
+      <section class="contact-section section-divider" id="contact">
+        <svg class="orbit-svg" viewBox="0 0 780 780" fill="none" aria-hidden="true">
+          <circle cx="390" cy="390" r="370" stroke="#ff3b2f" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="10 14" />
+          <circle cx="390" cy="390" r="275" stroke="#ff3b2f" stroke-opacity="0.22" stroke-width="1.2" />
+          <circle cx="390" cy="390" r="185" stroke="#ff3b2f" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="5 9" />
+          <circle cx="390" cy="390" r="95" stroke="#ff3b2f" stroke-opacity="0.48" stroke-width="1.2" />
+        </svg>
+
+        <div class="container">
+          <div class="contact-grid reveal">
+            <div class="eyebrow">THE NEXT WORLD STARTS SOMEWHERE</div>
+            <h2 class="section-title" data-kinetic>Have a good <em>story to tell?</em></h2>
+
+            <div class="contact-actions">
+              <a href="mailto:loveboi9324@icloud.com" class="btn-cta">Get in touch ↗</a>
+              <a href="https://iyalstudios.com/showreel/index.html" target="_blank" rel="noopener noreferrer" class="btn-outline">IYAL STUDIOS ↗</a>
+            </div>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span>EMAIL</span>
+                <a href="mailto:loveboi9324@icloud.com">loveboi9324@icloud.com</a>
+              </div>
+              <div class="contact-item">
+                <span>LOCATION</span>
+                <strong>Katpadi, Vellore · Tamil Nadu, India</strong>
+              </div>
+              <div class="contact-item">
+                <span>PHONE</span>
+                <a href="tel:+916374824497">+91 6374824497</a>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <a href="#showreel" class="btn-outline">VFX Showreel ↗</a>
+              <a href="https://www.artstation.com/" target="_blank" rel="noopener noreferrer" class="btn-outline">ArtStation ↗</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <footer class="site-footer">
+            <span>Worlds, creatures &amp; frames — made with intent.</span>
+            <span>Copyright © 2026 IYAPPAN A · IYAL STUDIOS</span>
+            <a href="#top" class="back-top">BACK TO TOP ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full-size Artwork Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
+      <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="" />
+        <div class="lightbox-bar">
+          <span id="lightboxTitle" style="font-family:'Outfit',sans-serif;font-weight:700;"></span>
+          <button type="button" class="lightbox-close" id="lightboxClose">Close ✕</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=4"></script>
+  </body>
+</html>
